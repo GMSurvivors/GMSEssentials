@@ -3,9 +3,12 @@
 </p>
 
 <p align="center">
+  
   <img src="https://img.shields.io/github/license/SchleroMC/GMSEssentials?style=flat-square" alt="License">
   <img src="https://img.shields.io/github/stars/SchleroMC/GMSEssentials?style=flat-square" alt="GitHub Stars">
   <img src="https://img.shields.io/badge/Java-25%2B-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 25+">
+  <img
+  src="https://img.shields.io/github/last-commit/SchleroMC/GMSEssentials?style=flat-square&logo=git" alt="Last Commit">
   <img src="https://img.shields.io/badge/Build-Maven-C71A36?style=flat-square&logo=apachemaven" alt="Maven">
 
 # ℹ️ Information
