@@ -2,6 +2,13 @@
   <img src="/.github/logo.png" alt="GMSEssentials Logo" width="800">
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/github/license/SchleroMC/GMSEssentials?style=flat-square" alt="License">
+  <img src="https://img.shields.io/github/stars/SchleroMC/GMSEssentials?style=flat-square" alt="GitHub Stars">
+  <img src="https://img.shields.io/badge/Java-17%2B-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 25+">
+  <img src="https://img.shields.io/badge/Build-Maven-C71A36?style=flat-square&logo=apachemaven" alt="Maven">
+
+# ℹ️ Information
 **GMSEssentials** is a lightweight, high-performance alternative to EssentialsX for modern Paper servers. Designed with clean features in mind, it provides essential player commands, teleportation systems, homes, and utility tools for admins—without the bloated feature set.
 
 ## ✨ Features
