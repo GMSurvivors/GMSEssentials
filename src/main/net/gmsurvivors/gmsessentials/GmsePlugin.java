@@ -1,20 +1,22 @@
-package com.schlero.gmsessentials;
+package net.gmsurvivors.gmsessentials;
 
-import com.schlero.gmsessentials.commands.BackCommand;
-import com.schlero.gmsessentials.commands.EchestCommand;
-import com.schlero.gmsessentials.commands.EconomyCommands;
-import com.schlero.gmsessentials.commands.FlyCommand;
-import com.schlero.gmsessentials.commands.GamemodeCommand;
-import com.schlero.gmsessentials.commands.GmseCommand;
-import com.schlero.gmsessentials.commands.HomeCommand;
-import com.schlero.gmsessentials.commands.InvseeCommand;
-import com.schlero.gmsessentials.commands.SizeCommand;
-import com.schlero.gmsessentials.commands.TPASystem;
-import com.schlero.gmsessentials.commands.WorkbenchCommand;
+import net.gmsurvivors.gmsessentials.commands.BackCommand;
+import net.gmsurvivors.gmsessentials.commands.EchestCommand;
+import net.gmsurvivors.gmsessentials.commands.EconomyCommands;
+import net.gmsurvivors.gmsessentials.commands.FlyCommand;
+import net.gmsurvivors.gmsessentials.commands.GamemodeCommand;
+import net.gmsurvivors.gmsessentials.commands.GmseCommand;
+import net.gmsurvivors.gmsessentials.commands.HomeCommand;
+import net.gmsurvivors.gmsessentials.commands.InvseeCommand;
+import net.gmsurvivors.gmsessentials.commands.SizeCommand;
+import net.gmsurvivors.gmsessentials.commands.TPASystem;
+import net.gmsurvivors.gmsessentials.commands.WorkbenchCommand;
 import org.bukkit.GameMode;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class GmsePlugin extends JavaPlugin {
+
+    private final ConsoleLogger consoleLogger = new ConsoleLogger(this);
 
     private HomeManager homeManager;
     private Messages messages;
@@ -70,7 +72,7 @@ public class GmsePlugin extends JavaPlugin {
         registerCommand("pay", "Pay another player.", economyCommands.payCommand());
         registerCommand("eco", "Give, take, or set a player's balance.", economyCommands.ecoCommand());
 
-        getLogger().info("GMSEssentials has been enabled!");
+        consoleLogger.info("GMSEssentials has been enabled!");
     }
 
     @Override
@@ -81,7 +83,11 @@ public class GmsePlugin extends JavaPlugin {
         if (economyManager != null) {
             economyManager.save();
         }
-        getLogger().info("GMSEssentials has been disabled!");
+        consoleLogger.info("GMSEssentials has been disabled!");
+    }
+
+    public ConsoleLogger getConsoleLogger() {
+        return consoleLogger;
     }
 
     public HomeManager getHomeManager() {

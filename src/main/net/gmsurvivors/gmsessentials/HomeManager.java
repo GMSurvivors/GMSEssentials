@@ -1,4 +1,4 @@
-package com.schlero.gmsessentials;
+package net.gmsurvivors.gmsessentials;
 
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -11,7 +11,6 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.logging.Level;
 
 /**
  * Stores player homes in a dedicated homes.yml file instead of the main config.yml.
@@ -116,7 +115,7 @@ public class HomeManager {
         try {
             homesConfig.save(homesFile);
         } catch (IOException e) {
-            plugin.getLogger().log(Level.SEVERE, "Could not save " + HOMES_FILE, e);
+            plugin.getConsoleLogger().severe("Could not save " + HOMES_FILE, e);
         }
     }
 
@@ -149,7 +148,7 @@ public class HomeManager {
         if (foundLegacyEntry) {
             save();
             plugin.saveConfig();
-            plugin.getLogger().info("Migrated saved homes from config.yml to " + HOMES_FILE + ".");
+            plugin.getConsoleLogger().info("Migrated saved homes from config.yml to " + HOMES_FILE + ".");
         }
     }
 
@@ -177,7 +176,7 @@ public class HomeManager {
 
         if (migratedAny) {
             save();
-            plugin.getLogger().info("Migrated single-home entries in " + HOMES_FILE + " to the named-home format.");
+            plugin.getConsoleLogger().info("Migrated single-home entries in " + HOMES_FILE + " to the named-home format.");
         }
     }
 }

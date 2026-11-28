@@ -18,6 +18,14 @@ economy:
   currency-singular: "Dollar"
   currency-plural: "Dollars"
 
+# Prefix shown before every GMSEssentials command message.
+prefix:
+  # Set to false to remove the prefix from all command output.
+  enabled: true
+  # MiniMessage tags are used here, e.g. <dark_gray> for dark gray and <gold> for gold.
+  text: "<dark_gray>[</dark_gray><gold>GMSEssentials</gold><dark_gray>]</dark_gray>"
+  # A space is added automatically between the prefix and the message.
+
 # Every player-facing message the plugin sends can be customized below.
 # '&' color codes are supported (e.g. &a for green, &c for red).
 messages:

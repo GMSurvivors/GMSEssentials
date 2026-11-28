@@ -1,6 +1,7 @@
-package com.schlero.gmsessentials;
+package net.gmsurvivors.gmsessentials;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 
 import java.util.LinkedHashMap;
@@ -9,11 +10,14 @@ import java.util.Map;
 /**
  * Loads every player-facing message from config.yml (under the "messages" section),
  * falling back to a built-in default if the key is missing. Supports '&' color codes
- * and simple {placeholder} substitution.
+ * and simple {placeholder} substitution. Command output can optionally be prefixed
+ * with the text configured under "prefix", which uses MiniMessage tags for colors.
  */
 public class Messages {
 
     private static final LegacyComponentSerializer LEGACY_AMPERSAND = LegacyComponentSerializer.legacyAmpersand();
+    private static final MiniMessage MINI_MESSAGE = MiniMessage.miniMessage();
+    private static final String DEFAULT_PREFIX = "<dark_gray>[</dark_gray><gold>GMSEssentials</gold><dark_gray>]</dark_gray>";
 
     private final GmsePlugin plugin;
     private final Map<String, String> defaults = new LinkedHashMap<>();
@@ -114,8 +118,8 @@ public class Messages {
 
     /**
      * Resolves a message by key, applying {placeholder} substitutions, and returns
-     * it as a ready-to-send Component. Falls back to the built-in default if the
-     * key is absent from config.yml.
+     * it as a ready-to-send Component, including the configured prefix when enabled.
+     * Falls back to the built-in default if the key is absent from config.yml.
      */
     public Component get(String key, Object... placeholders) {
         String raw = plugin.getConfig().getString("messages." + key, defaults.get(key));
@@ -136,7 +140,32 @@ public class Messages {
             raw = raw.replace("{" + placeholderKey + "}", value);
         }
 
-        return LEGACY_AMPERSAND.deserialize(raw);
+        Component message = LEGACY_AMPERSAND.deserialize(raw);
+        Component prefix = prefix();
+        return prefix == null ? message : prefix.append(Component.space()).append(message);
+    }
+
+    /**
+     * Builds the prefix from config.yml using MiniMessage, which is how colors such
+     * as dark gray brackets and gold text are expressed. Returns null when the
+     * prefix is disabled or empty.
+     */
+    private Component prefix() {
+        if (!plugin.getConfig().getBoolean("prefix.enabled", true)) {
+            return null;
+        }
+
+        String text = plugin.getConfig().getString("prefix.text", DEFAULT_PREFIX);
+        if (text == null || text.isBlank()) {
+            return null;
+        }
+
+        try {
+            return MINI_MESSAGE.deserialize(text);
+        } catch (RuntimeException e) {
+            // Malformed user input should never stop a command from responding.
+            return Component.text(text);
+        }
     }
 
     /**

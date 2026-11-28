@@ -4,11 +4,11 @@
 
 <p align="center">
   
-  <img src="https://img.shields.io/github/license/SchleroMC/GMSEssentials?style=flat-square" alt="License">
-  <img src="https://img.shields.io/github/stars/SchleroMC/GMSEssentials?style=flat-square" alt="GitHub Stars">
+  <img src="https://img.shields.io/github/license/GMSurvivors/GMSEssentials?style=flat-square" alt="License">
+  <img src="https://img.shields.io/github/stars/GMSurvivors/GMSEssentials?style=flat-square" alt="GitHub Stars">
   <img src="https://img.shields.io/badge/Java-25%2B-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 25+">
   <img
-  src="https://img.shields.io/github/last-commit/SchleroMC/GMSEssentials?style=flat-square&logo=git" alt="Last Commit">
+  src="https://img.shields.io/github/last-commit/GMSurvivors/GMSEssentials?style=flat-square&logo=git" alt="Last Commit">
   <img src="https://img.shields.io/badge/Build-Maven-C71A36?style=flat-square&logo=apachemaven" alt="Maven">
 
 # ℹ️ Information
@@ -126,9 +126,15 @@ economy:
   currency-symbol: "$"
   currency-singular: "Dollar"
   currency-plural: "Dollars"
+
+prefix:
+  # Set to false to remove the prefix from all command output.
+  enabled: true
+  # Colors use MiniMessage tags, e.g. <dark_gray> and <gold>.
+  text: "<dark_gray>[</dark_gray><gold>GMSEssentials</gold><dark_gray>]</dark_gray>"
 ```
 
-Every player-facing message the plugin sends is also customizable here, grouped under `messages:` by the command it belongs to (`generic`, `gamemode`, `size`, `fly`, `home`, `back`, `tpa`, `gmse`, `economy`, `invsee`). `'&'` color codes are supported, and messages like `back.death-message` and `home.saved` support `{placeholder}` substitution (see the comments in the shipped file for which placeholders each message supports). Run `/gmse reload` after editing to apply your changes without restarting.
+Every command message can be prefixed with `prefix.text` (enabled by default); a space is inserted between the prefix and the message. The prefix uses [MiniMessage](https://docs.advntr.dev/minimessage/format.html) tags for colors and formatting, while the messages themselves use `'&'` color codes and `{placeholder}` substitution (e.g. `back.death-message` and `home.saved`). Messages are grouped under `messages:` by the command they belong to (`generic`, `gamemode`, `size`, `fly`, `home`, `back`, `tpa`, `gmse`, `economy`, `invsee`). Run `/gmse reload` after editing to apply your changes without restarting.
 
 ```yaml
 messages:

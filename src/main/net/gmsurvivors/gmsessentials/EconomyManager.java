@@ -1,4 +1,4 @@
-package com.schlero.gmsessentials;
+package net.gmsurvivors.gmsessentials;
 
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.plugin.RegisteredServiceProvider;
@@ -30,7 +30,7 @@ public class EconomyManager {
 
     private void setup() {
         if (plugin.getServer().getPluginManager().getPlugin("Vault") == null) {
-            plugin.getLogger().info("Vault not found; economy features are disabled.");
+            plugin.getConsoleLogger().info("Vault not found; economy features are disabled.");
             return;
         }
 
@@ -44,16 +44,16 @@ public class EconomyManager {
             }
 
             if (provider == null) {
-                plugin.getLogger().warning("Vault is installed, but no economy plugin is registered with it. Economy features are disabled.");
+                plugin.getConsoleLogger().warning("Vault is installed, but no economy plugin is registered with it. Economy features are disabled.");
                 return;
             }
 
             economy = provider.getProvider();
-            plugin.getLogger().info("Hooked into Vault economy provider: " + economy.getName());
+            plugin.getConsoleLogger().info("Hooked into Vault economy provider: " + economy.getName());
         } catch (Throwable t) {
             // Guards against classloader edge cases (e.g. missing join-classpath on an
             // older Paper build) so a broken Vault hook never takes the whole plugin down.
-            plugin.getLogger().warning("Could not hook into Vault's economy service; economy features are disabled. (" + t + ")");
+            plugin.getConsoleLogger().warning("Could not hook into Vault's economy service; economy features are disabled. (" + t + ")");
         }
     }
 

@@ -1,8 +1,8 @@
-package com.schlero.gmsessentials.commands;
+package net.gmsurvivors.gmsessentials.commands;
 
-import com.schlero.gmsessentials.EconomyManager;
-import com.schlero.gmsessentials.GmsePlugin;
-import com.schlero.gmsessentials.Messages;
+import net.gmsurvivors.gmsessentials.EconomyManager;
+import net.gmsurvivors.gmsessentials.GmsePlugin;
+import net.gmsurvivors.gmsessentials.Messages;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import net.milkbowl.vault.economy.Economy;

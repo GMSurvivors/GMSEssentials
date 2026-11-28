@@ -1,6 +1,6 @@
 name: GMSEssentials
 version: '${project.version}'
-main: com.schlero.gmsessentials.GmsePlugin
+main: net.gmsurvivors.gmsessentials.GmsePlugin
 api-version: '26.1'
 description: A free and open source plugin that adds essential things to your server.
 dependencies:

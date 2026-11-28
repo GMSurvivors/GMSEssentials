@@ -1,4 +1,4 @@
-package com.schlero.gmsessentials.commands;
+package net.gmsurvivors.gmsessentials.commands;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;

@@ -1,4 +1,4 @@
-package com.schlero.gmsessentials;
+package net.gmsurvivors.gmsessentials;
 
 import net.milkbowl.vault.economy.Economy;
 import net.milkbowl.vault.economy.EconomyResponse;
@@ -13,7 +13,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 import java.util.UUID;
-import java.util.logging.Level;
 
 /**
  * GMSEssentials' own lightweight Vault Economy implementation. This only gets registered
@@ -48,7 +47,7 @@ public class GmseEconomy implements Economy {
                 balancesFile.getParentFile().mkdirs();
                 balancesFile.createNewFile();
             } catch (IOException e) {
-                plugin.getLogger().log(Level.SEVERE, "Could not create " + BALANCES_FILE, e);
+                plugin.getConsoleLogger().severe("Could not create " + BALANCES_FILE, e);
             }
         }
         balancesConfig = YamlConfiguration.loadConfiguration(balancesFile);
@@ -58,7 +57,7 @@ public class GmseEconomy implements Economy {
         try {
             balancesConfig.save(balancesFile);
         } catch (IOException e) {
-            plugin.getLogger().log(Level.SEVERE, "Could not save " + BALANCES_FILE, e);
+            plugin.getConsoleLogger().severe("Could not save " + BALANCES_FILE, e);
         }
     }
 
