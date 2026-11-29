@@ -66,6 +66,54 @@ public class Messages {
         defaults.put("home.list-header", "Your homes ({count}/{max}):");
         defaults.put("home.list-entry", " - {name}");
 
+        // Warp
+        defaults.put("warp.players-only", "&cOnly players can use warp commands.");
+        defaults.put("warp.usage", "&cUsage: /warp <name>");
+        defaults.put("warp.set-usage", "&cUsage: /setwarp <name>");
+        defaults.put("warp.delwarp-usage", "&cUsage: /delwarp <name>");
+        defaults.put("warp.saved", "Warp '{name}' saved successfully.");
+        defaults.put("warp.not-found", "&cThere is no warp named '{name}'.");
+        defaults.put("warp.teleported", "Teleported to warp '{name}'.");
+        defaults.put("warp.teleport-failed", "&cCould not teleport you to that warp.");
+        defaults.put("warp.deleted", "Deleted warp '{name}'.");
+        defaults.put("warp.list-empty", "&cThere are no warps set. Use /setwarp <name> to create one.");
+        defaults.put("warp.list-header", "Warps ({count}):");
+        defaults.put("warp.list-entry", " - {name}");
+
+        // Spawn
+        defaults.put("spawn.players-only", "&cOnly players can use spawn commands.");
+        defaults.put("spawn.not-set", "&cNo spawn point has been set. Use /setspawn.");
+        defaults.put("spawn.saved", "Spawn point set to your current location.");
+        defaults.put("spawn.teleported", "Teleported to spawn.");
+        defaults.put("spawn.teleport-failed", "&cCould not teleport you to spawn.");
+
+        // Heal
+        defaults.put("heal.self", "Your health was restored.");
+        defaults.put("heal.other", "Restored {player}'s health.");
+        defaults.put("heal.received", "{player} restored your health.");
+
+        // Feed
+        defaults.put("feed.self", "Your hunger was restored.");
+        defaults.put("feed.other", "Fed {player}.");
+        defaults.put("feed.received", "{player} fed you.");
+
+        // Repair
+        defaults.put("repair.self", "Repaired the item in your hand.");
+        defaults.put("repair.all", "Repaired {count} item(s) in your inventory.");
+        defaults.put("repair.all-nothing", "&cYou have no damaged items to repair.");
+        defaults.put("repair.nothing", "&cYou are not holding a repairable item.");
+        defaults.put("repair.nothing-other", "&c{player} is not holding a repairable item.");
+        defaults.put("repair.other", "Repaired the item in {player}'s hand.");
+        defaults.put("repair.received", "{player} repaired the item in your hand.");
+
+        // Hat
+        defaults.put("hat.players-only", "&cOnly players can use /hat.");
+        defaults.put("hat.empty", "&cYou must hold an item to use /hat.");
+        defaults.put("hat.swapped", "Equipped the held item as your helmet.");
+
+        // Echest
+        defaults.put("echest.open-other", "Opened {player}'s ender chest.");
+
         // Back / death
         defaults.put("back.death-message", "You died at {coords}. Type /back to teleport to your death coordinates.");
         defaults.put("back.no-death-location", "&cYou have no death location to teleport to.");

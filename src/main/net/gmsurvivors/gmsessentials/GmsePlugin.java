@@ -9,7 +9,10 @@ import net.gmsurvivors.gmsessentials.commands.GmseCommand;
 import net.gmsurvivors.gmsessentials.commands.HomeCommand;
 import net.gmsurvivors.gmsessentials.commands.InvseeCommand;
 import net.gmsurvivors.gmsessentials.commands.SizeCommand;
+import net.gmsurvivors.gmsessentials.commands.SpawnCommand;
 import net.gmsurvivors.gmsessentials.commands.TPASystem;
+import net.gmsurvivors.gmsessentials.commands.UtilityCommands;
+import net.gmsurvivors.gmsessentials.commands.WarpCommand;
 import net.gmsurvivors.gmsessentials.commands.WorkbenchCommand;
 import org.bukkit.GameMode;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -19,6 +22,8 @@ public class GmsePlugin extends JavaPlugin {
     private final ConsoleLogger consoleLogger = new ConsoleLogger(this);
 
     private HomeManager homeManager;
+    private WarpManager warpManager;
+    private SpawnManager spawnManager;
     private Messages messages;
     private EconomyManager economyManager;
 
@@ -26,6 +31,8 @@ public class GmsePlugin extends JavaPlugin {
     public void onEnable() {
         saveDefaultConfig();
         homeManager = new HomeManager(this);
+        warpManager = new WarpManager(this);
+        spawnManager = new SpawnManager(this);
         messages = new Messages(this);
         economyManager = new EconomyManager(this);
 
@@ -43,6 +50,17 @@ public class GmsePlugin extends JavaPlugin {
         registerCommand("delhome", "Deletes a home location.", homeCommand.delHomeCommand());
         registerCommand("homes", "Lists your saved home locations.", homeCommand.listHomesCommand());
 
+        WarpCommand warpCommand = new WarpCommand(this);
+        registerCommand("warp", "Teleports you to a global warp.", warpCommand.warpCommand());
+        registerCommand("warps", "Lists all global warps.", warpCommand.listWarpsCommand());
+        registerCommand("setwarp", "Creates a global warp at your location.", warpCommand.setWarpCommand());
+        registerCommand("delwarp", "Deletes a global warp.", warpCommand.delWarpCommand());
+
+        SpawnCommand spawnCommand = new SpawnCommand(this);
+        registerCommand("spawn", "Teleports you to the server spawn.", spawnCommand.spawnCommand());
+        registerCommand("setspawn", "Sets the server spawn point.", spawnCommand.setSpawnCommand());
+        getServer().getPluginManager().registerEvents(new SpawnListener(this), this);
+
         InvseeCommand invseeCommand = new InvseeCommand(this);
         registerCommand("invsee", "Inspect and manage another player's inventory.", invseeCommand);
         getServer().getPluginManager().registerEvents(invseeCommand, this);
@@ -52,6 +70,12 @@ public class GmsePlugin extends JavaPlugin {
         registerCommand("echest", "Open your own ender chest.", new EchestCommand(this));
 
         registerCommand("workbench", "Open a portable crafting table.", new WorkbenchCommand(this));
+
+        UtilityCommands utilityCommands = new UtilityCommands(this);
+        registerCommand("heal", "Restore a player's health.", utilityCommands.healCommand());
+        registerCommand("feed", "Restore a player's hunger.", utilityCommands.feedCommand());
+        registerCommand("repair", "Repair a held item, another player's item, or all items.", utilityCommands.repairCommand());
+        registerCommand("hat", "Equip your held item as your helmet.", utilityCommands.hatCommand());
 
         BackCommand backCommand = new BackCommand(this);
         registerCommand("back", "Teleports you to your last death location.", backCommand);
@@ -80,6 +104,12 @@ public class GmsePlugin extends JavaPlugin {
         if (homeManager != null) {
             homeManager.save();
         }
+        if (warpManager != null) {
+            warpManager.save();
+        }
+        if (spawnManager != null) {
+            spawnManager.save();
+        }
         if (economyManager != null) {
             economyManager.save();
         }
@@ -92,6 +122,14 @@ public class GmsePlugin extends JavaPlugin {
 
     public HomeManager getHomeManager() {
         return homeManager;
+    }
+
+    public WarpManager getWarpManager() {
+        return warpManager;
+    }
+
+    public SpawnManager getSpawnManager() {
+        return spawnManager;
     }
 
     public Messages getMessages() {

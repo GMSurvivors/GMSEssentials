@@ -24,7 +24,11 @@
 
 * **Homes System**: Simple location-saving system to quickly return to your base.
 
-* **Admin Utilities**: Inventory inspection (`/invsee`), flight controls (`/fly`), and dynamic player resizing (`/size`).
+* **Global Warps**: Server-wide warp locations that any player can teleport to.
+
+* **Spawn Point**: Set a server spawn with `/setspawn` and optionally send players there on join or respawn.
+
+* **Admin Utilities**: Inventory inspection (`/invsee`), flight controls (`/fly`), dynamic player resizing (`/size`), and player maintenance (`/heal`, `/feed`, `/repair`, `/hat`).
 
 * **Vault Integration**: Optional soft-dependency on [Vault](https://github.com/milkbowl/Vault) for economy-powered commands.
 
@@ -72,7 +76,27 @@
 | `/home [name]` | Teleport to a saved home location | `gmse.home` | 
 | `/delhome <name>` | Delete a saved home | `gmse.home` | 
 | `/homes` | List your saved homes | `gmse.home` | 
-| `/echest` | Open your own ender chest | `gmse.echest` | 
+| `/echest [player]` | Open your ender chest, or another player's with `gmse.admin` | `gmse.echest` | 
+
+### 🌍 Warps
+
+Warps are shared server-wide and stored in `warps.yml`.
+
+| Command | Description | Permission | 
+ | ----- | ----- | ----- | 
+| `/setwarp <name>` | Save your current location as a global warp | `gmse.warp.admin` | 
+| `/warp <name>` | Teleport to a global warp | `gmse.warp` | 
+| `/delwarp <name>` | Delete a global warp | `gmse.warp.admin` | 
+| `/warps` | List all global warps | `gmse.warp` | 
+
+### 🏁 Spawn
+
+The spawn point is stored in `spawn.yml`. You can also teleport players there automatically on join or respawn via `config.yml`.
+
+| Command | Description | Permission | 
+ | ----- | ----- | ----- | 
+| `/spawn` | Teleport to the server spawn | `gmse.spawn` | 
+| `/setspawn` | Set the server spawn to your current location | `gmse.spawn.admin` | 
 
 ### 🛠️ Admin Utilities
 
@@ -81,6 +105,10 @@
 | `/invsee <player>` | View and manage a player's inventory | `gmse.admin` | 
 | `/fly [player]` | Toggle flight mode for yourself or others | `gmse.admin` | 
 | `/size <player> <scale>` | Change a player's scale attribute *(1.20.5+)* | `gmse.admin` | 
+| `/heal [player]` | Restore your health, or another player's | `gmse.admin` | 
+| `/feed [player]` | Restore your hunger, or another player's | `gmse.admin` | 
+| `/repair [player\|all]` | Repair a held item, another player's item, or all your items | `gmse.admin` | 
+| `/hat` | Equip your held item as your helmet | `gmse.admin` | 
 | `/workbench` | Open a portable crafting table | `gmse.workbench` | 
 
 ### 💰 Economy
@@ -97,11 +125,15 @@ Requires [Vault](https://www.spigotmc.org/resources/vault.34315/). If another ec
 
 ## 🔑 Master Permissions
 
-* `gmse.admin` — Grants access to `/invsee`, `/fly`, `/size`, `/gmse reload`, `/eco`, checking others' balance with `/balance`, and the gamemode commands.
+* `gmse.admin` — Grants access to `/invsee`, `/fly`, `/size`, `/heal`, `/feed`, `/repair`, `/hat`, `/gmse reload`, `/eco`, checking others' balance with `/balance`, viewing others' ender chests with `/echest <player>`, and the gamemode commands.
 * `gmse.home` — `/sethome`, `/home`, `/delhome`, `/homes` *(default: everyone)*
+* `gmse.warp` — `/warp`, `/warps` *(default: everyone)*
+* `gmse.warp.admin` — `/setwarp`, `/delwarp` *(default: OP)*
+* `gmse.spawn` — `/spawn` *(default: everyone)*
+* `gmse.spawn.admin` — `/setspawn` *(default: OP)*
 * `gmse.back` — `/back` *(default: everyone)*
 * `gmse.tpa` — `/tpa`, `/tpahere`, `/tpaccept`, `/tpacancel`, `/tpdeny` *(default: everyone)*
-* `gmse.echest` — `/echest` *(default: everyone)*
+* `gmse.echest` — `/echest` on yourself *(default: everyone)*
 * `gmse.workbench` — `/workbench` *(default: everyone)*
 * `gmse.balance` — `/balance` on yourself *(default: everyone)*
 * `gmse.pay` — `/pay` *(default: everyone)*
@@ -116,6 +148,12 @@ Revoke any of these with a permissions plugin like LuckPerms to restrict a featu
 homes:
   # The maximum number of named homes a player can set with /sethome.
   max-homes: 3
+
+spawn:
+  # Teleport players to the server spawn when they join.
+  teleport-on-join: false
+  # Teleport players to the server spawn whenever they respawn after dying.
+  teleport-on-respawn: false
 
 economy:
   # Whether GMSEssentials should provide its own economy when no other economy
@@ -134,7 +172,7 @@ prefix:
   text: "<dark_gray>[</dark_gray><gold>GMSEssentials</gold><dark_gray>]</dark_gray>"
 ```
 
-Every command message can be prefixed with `prefix.text` (enabled by default); a space is inserted between the prefix and the message. The prefix uses [MiniMessage](https://docs.advntr.dev/minimessage/format.html) tags for colors and formatting, while the messages themselves use `'&'` color codes and `{placeholder}` substitution (e.g. `back.death-message` and `home.saved`). Messages are grouped under `messages:` by the command they belong to (`generic`, `gamemode`, `size`, `fly`, `home`, `back`, `tpa`, `gmse`, `economy`, `invsee`). Run `/gmse reload` after editing to apply your changes without restarting.
+Every command message can be prefixed with `prefix.text` (enabled by default); a space is inserted between the prefix and the message. The prefix uses [MiniMessage](https://docs.advntr.dev/minimessage/format.html) tags for colors and formatting, while the messages themselves use `'&'` color codes and `{placeholder}` substitution (e.g. `back.death-message` and `home.saved`). Messages are grouped under `messages:` by the command they belong to (`generic`, `gamemode`, `size`, `fly`, `home`, `warp`, `spawn`, `heal`, `feed`, `repair`, `hat`, `echest`, `back`, `tpa`, `gmse`, `economy`, `invsee`). Run `/gmse reload` after editing to apply your changes without restarting.
 
 ```yaml
 messages:
@@ -147,6 +185,14 @@ messages:
 ### `homes.yml`
 
 Saved homes are stored separately in `plugins/GMSEssentials/homes.yml`, keyed by player UUID and then by home name. This file is managed automatically; you do not need to edit it by hand.
+
+### `warps.yml`
+
+Global warps are stored separately in `plugins/GMSEssentials/warps.yml`, keyed by warp name. This file is managed automatically; you do not need to edit it by hand.
+
+### `spawn.yml`
+
+The server spawn point is stored separately in `plugins/GMSEssentials/spawn.yml`. This file is managed automatically; you do not need to edit it by hand.
 
 ### `balances.yml`
 

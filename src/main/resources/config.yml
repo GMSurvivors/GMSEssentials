@@ -6,6 +6,12 @@ homes:
   # The maximum number of named homes a player can set with /sethome.
   max-homes: 3
 
+spawn:
+  # Teleport players to the server spawn when they join.
+  teleport-on-join: false
+  # Teleport players to the server spawn whenever they respawn after dying.
+  teleport-on-respawn: false
+
 economy:
   # Whether GMSEssentials should provide its own economy (via Vault) when no other
   # economy plugin (EssentialsX, CMI, etc.) is already registered. If another economy
@@ -72,6 +78,61 @@ messages:
     list-empty: "&cYou have no homes set. Use /sethome [name] to create one."
     list-header: "Your homes ({count}/{max}):"
     list-entry: " - {name}"
+
+  # /setwarp, /warp, /delwarp, /warps
+  warp:
+    players-only: "&cOnly players can use warp commands."
+    usage: "&cUsage: /warp <name>"
+    set-usage: "&cUsage: /setwarp <name>"
+    delwarp-usage: "&cUsage: /delwarp <name>"
+    saved: "Warp '{name}' saved successfully."
+    not-found: "&cThere is no warp named '{name}'."
+    teleported: "Teleported to warp '{name}'."
+    teleport-failed: "&cCould not teleport you to that warp."
+    deleted: "Deleted warp '{name}'."
+    list-empty: "&cThere are no warps set. Use /setwarp <name> to create one."
+    list-header: "Warps ({count}):"
+    list-entry: " - {name}"
+
+  # /setspawn, /spawn
+  spawn:
+    players-only: "&cOnly players can use spawn commands."
+    not-set: "&cNo spawn point has been set. Use /setspawn."
+    saved: "Spawn point set to your current location."
+    teleported: "Teleported to spawn."
+    teleport-failed: "&cCould not teleport you to spawn."
+
+  # /heal
+  heal:
+    self: "Your health was restored."
+    other: "Restored {player}'s health."
+    received: "{player} restored your health."
+
+  # /feed
+  feed:
+    self: "Your hunger was restored."
+    other: "Fed {player}."
+    received: "{player} fed you."
+
+  # /repair
+  repair:
+    self: "Repaired the item in your hand."
+    all: "Repaired {count} item(s) in your inventory."
+    all-nothing: "&cYou have no damaged items to repair."
+    nothing: "&cYou are not holding a repairable item."
+    nothing-other: "&c{player} is not holding a repairable item."
+    other: "Repaired the item in {player}'s hand."
+    received: "{player} repaired the item in your hand."
+
+  # /hat
+  hat:
+    players-only: "&cOnly players can use /hat."
+    empty: "&cYou must hold an item to use /hat."
+    swapped: "Equipped the held item as your helmet."
+
+  # /echest <player>
+  echest:
+    open-other: "Opened {player}'s ender chest."
 
   # /back and the on-death notice
   back:

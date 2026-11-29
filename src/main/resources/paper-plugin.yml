@@ -12,11 +12,23 @@ dependencies:
 defaultPerm: OP
 permissions:
   gmse.admin:
-    description: Allows access to administrative commands in GMSEssentials, including /eco and checking others' balance with /balance.
+    description: Allows access to administrative commands, including /invsee, /fly, /size, gamemode shortcuts, /eco, checking others' balance with /balance, player utility commands, and viewing others' ender chests.
     default: op
   gmse.home:
     description: Allows use of /sethome, /home, /delhome and /homes.
     default: true
+  gmse.warp:
+    description: Allows use of /warp and /warps.
+    default: true
+  gmse.warp.admin:
+    description: Allows use of /setwarp and /delwarp to manage global warps.
+    default: op
+  gmse.spawn:
+    description: Allows use of /spawn.
+    default: true
+  gmse.spawn.admin:
+    description: Allows use of /setspawn to set the server spawn point.
+    default: op
   gmse.back:
     description: Allows use of /back.
     default: true
@@ -24,7 +36,7 @@ permissions:
     description: Allows use of /tpa, /tpahere, /tpaccept, /tpacancel and /tpdeny.
     default: true
   gmse.echest:
-    description: Allows use of /echest.
+    description: Allows use of /echest to open your own ender chest; gmse.admin is required to open another player's.
     default: true
   gmse.workbench:
     description: Allows use of /workbench.
